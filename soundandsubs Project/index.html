@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sounds and Subs - Making Music With Food</title>
+    <meta name="description" content="Sounds and Subs - Where music meets food. Fresh subs, paninis, and more at 457 Paterson Ave, Wallington, NJ">
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF6B35;
+            --secondary-red: #D32F2F;
+            --accent-purple: #7B1FA2;
+            --accent-blue: #1976D2;
+            --dark-navy: #1A1A2E;
+            --charcoal: #16213E;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --medium-gray: #E9ECEF;
+            --dark-gray: #495057;
+            --text-primary: #212529;
+            --text-secondary: #6C757D;
+            --gold: #FFD700;
+            --vinyl-black: #1C1C1C;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--light-gray);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red), var(--accent-purple), var(--accent-blue));
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+        }
+
+        .logo-text h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red), var(--accent-purple), var(--accent-blue));
+            color: var(--white);
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="music" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23music)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .hero-slogan {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem !important;
+            margin-bottom: 2rem !important;
+            opacity: 0.9 !important;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--accent-purple);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: var(--medium-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            color: var(--accent-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Menu Preview */
+        .menu-preview {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .menu-image-container {
+            text-align: center;
+        }
+
+        .menu-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Location Section */
+        .location {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red), var(--accent-purple), var(--accent-blue));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .location h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-info {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .location-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-info p {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light-gray);
+            color: var(--text-primary);
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Live Music Section */
+        .live-music {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red), var(--accent-purple), var(--accent-blue));
+            color: var(--white);
+        }
+
+        .live-music h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--gold);
+        }
+
+        .music-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .music-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .music-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .music-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .music-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .music-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .music-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .show-time {
+            background: var(--primary-orange);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .music-highlight {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .music-highlight h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .lineup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lineup-item:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--primary-orange);
+        }
+
+        .artist {
+            font-weight: 500;
+        }
+
+        .lineup-note {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* Vinyl Store Section */
+        .vinyl-store {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .vinyl-store h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--accent-purple);
+            margin-bottom: 3rem;
+        }
+
+        .vinyl-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .vinyl-info h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        .vinyl-info p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .vinyl-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+        }
+
+        .vinyl-showcase {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .vinyl-item {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .vinyl-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .vinyl-disc {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--vinyl-black) 30%, var(--dark-gray) 70%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .vinyl-disc::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+        }
+
+        .vinyl-item h4 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--accent-purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .vinyl-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .music-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .music-info {
+                grid-template-columns: 1fr;
+            }
+
+            .vinyl-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .vinyl-features {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .live-music h2,
+            .vinyl-store h2 {
+                font-size: 2rem;
+            }
+
+            .music-card,
+            .vinyl-item {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        /* Menu Page Styles */
+        .menu-page {
+            padding: 120px 0 80px;
+            background: var(--light-gray);
+        }
+
+        .menu-page h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--purple);
+            margin-bottom: 3rem;
+        }
+
+        .menu-section {
+            background: var(--white);
+            margin-bottom: 3rem;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-section h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: var(--purple);
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--orange);
+            padding-bottom: 1rem;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .menu-item-detailed {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem;
+            border-left: 4px solid var(--orange);
+            background: var(--light-gray);
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .menu-item-detailed:hover {
+            transform: translateX(5px);
+        }
+
+        .item-info h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .item-info p {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 1.3rem;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="logo.png" alt="Sounds and Subs Logo">
+                <div class="logo-text">
+                    <h1>SOUNDS AND SUBS</h1>
+                    <p>Making Music With Food</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#live-music">Live Music</a></li>
+                <li><a href="#vinyl-store">Vinyl Store</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>SOUNDS AND SUBS</h1>
+                <p class="hero-slogan">Making Music With Food</p>
+                <p class="hero-subtitle">Fresh Italian-Mexican fusion • Live music every weekend • Vinyl records & more</p>
+                <a href="#menu" class="cta-button">View Our Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Us</h2>
+                    <p>Welcome to Sounds and Subs, where we're making music with food! Our unique fusion restaurant combines the best of Italian and Mexican cuisine with a musical twist.</p>
+                    <p>From our signature Italian-Mexican fusion dishes to our authentic flavors, every meal is crafted with love and served with a side of rhythm. We believe that great food, like great music, brings people together across cultures.</p>
+                    <p>Located in the heart of Wallington, NJ, we're your go-to spot for fresh, flavorful subs, paninis, snacks, and desserts that celebrate both Italian and Mexican culinary traditions. But that's not all - we host live bands every Friday and Saturday night featuring English and Spanish music, and our vinyl store showcases a curated collection of rare and classic records spanning multiple genres and languages.</p>
+                    <p>Come experience the perfect harmony of great food, live music, and vinyl culture in both English and Spanish!</p>
+                </div>
+                <div class="about-image">
+                    <img src="logo.png" alt="Sounds and Subs Logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview -->
+    <section id="menu" class="menu-preview">
+        <div class="container">
+            <div class="menu-image-container">
+                <img src="Menu.png" alt="Sounds and Subs Menu" class="menu-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Music Section -->
+    <section id="live-music" class="live-music">
+        <div class="container">
+            <h2>Live Music Every Weekend</h2>
+            <div class="music-content">
+                <div class="music-info">
+                    <div class="music-card">
+                        <div class="music-icon">🎸</div>
+                        <h3>Friday Night Shows</h3>
+                        <p>Join us every Friday night for incredible live performances! Our stage features local and touring artists bringing you the best in Italian and Mexican music, from traditional folk to contemporary rock and pop.</p>
+                        <div class="show-time">8:00 PM - 11:00 PM</div>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-icon">🎵</div>
+                        <h3>Saturday Night Concerts</h3>
+                        <p>Saturday nights are for the big shows! Experience unforgettable performances featuring English and Spanish music while enjoying our delicious Italian-Mexican fusion cuisine in an intimate setting.</p>
+                        <div class="show-time">8:30 PM - 11:30 PM</div>
+                    </div>
+                </div>
+                <div class="music-highlight">
+                    <h3>This Weekend's Lineup</h3>
+                    <div class="lineup-item">
+                        <span class="day">Friday</span>
+                        <span class="artist">Los Hermanos del Norte</span>
+                    </div>
+                    <div class="lineup-item">
+                        <span class="day">Saturday</span>
+                        <span class="artist">Bella Notte Band</span>
+                    </div>
+                    <p class="lineup-note">*Lineup subject to change. Check our social media for updates!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vinyl Store Section -->
+    <section id="vinyl-store" class="vinyl-store">
+        <div class="container">
+            <h2>Vinyl Collection</h2>
+            <div class="vinyl-content">
+                <div class="vinyl-info">
+                    <h3>Discover Rare & Classic Records</h3>
+                    <p>Browse our curated collection of vinyl records featuring English and Spanish music across multiple genres. From classic rock to contemporary pop, disco to traditional folk, we've got something for every music lover.</p>
+                    <div class="vinyl-features">
+                        <div class="feature">
+                            <span class="feature-icon">🎯</span>
+                            <span>Curated Selection</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">💎</span>
+                            <span>Rare Finds</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🎧</span>
+                            <span>Test Before You Buy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vinyl-showcase">
+                    <div class="vinyl-item">
+                        <div class="vinyl-disc"></div>
+                        <h4>Rock & Pop</h4>
+                        <p>English & Spanish classics from The Beatles to Maná</p>
+                    </div>
+                    <div class="vinyl-item">
+                        <div class="vinyl-disc"></div>
+                        <h4>Disco & Dance</h4>
+                        <p>From Donna Summer to Los Ángeles Azules</p>
+                    </div>
+                    <div class="vinyl-item">
+                        <div class="vinyl-disc"></div>
+                        <h4>Contemporary</h4>
+                        <p>Modern hits in both English and Spanish</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location">
+        <div class="container">
+            <h2>Visit Us</h2>
+            <div class="location-info">
+                <h3>Sounds and Subs</h3>
+                <p>457 Paterson Ave</p>
+                <p>Wallington, NJ 07057</p>
+                <p>Making Music With Food</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>457 Paterson Ave</p>
+                    <p>Wallington, NJ 07057</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#live-music">Live Music</a>
+                    <a href="#vinyl-store">Vinyl Store</a>
+                    <a href="#about">About</a>
+                    <a href="#location">Location</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay tuned for updates!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Development Team</h3>
+                    <p><strong>Vice-President:</strong> Mateen Rashid</p>
+                    <p>mrashid177246@me.bergen.edu</p>
+                    <p><strong>Team Leader:</strong> Jessica Argueta</p>
+                    <p>jargueta147437@me.bergen.edu</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Team Members</h3>
+                    <p>Riad Moreno - rmoreno169156@me.bergen.edu</p>
+                    <p>Adrian Arcos - aarcos@me.bergen.edu</p>
+                    <p>Derek Hernandez - dhernandez173782@me.bergen.edu</p>
+                    <p>Arturo Revilla-Le - arevilla-le@me.bergen.edu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sounds and Subs. All rights reserved. Making Music With Food.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Keep header multi-color gradient permanent
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            // Always maintain the colorful gradient
+            header.style.background = 'linear-gradient(135deg, var(--primary-orange), var(--secondary-red), var(--accent-purple), var(--accent-blue))';
+            header.style.backdropFilter = 'blur(10px)';
+        });
+    </script>
+</body>
+</html>
